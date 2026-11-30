@@ -16,4 +16,13 @@ interface QuoteDao {
 
     @Query("DELETE FROM quotes WHERE id = :id")
     suspend fun deleteById(id: Int)
+
+    @Query("SELECT * FROM quotes ORDER BY id")
+    suspend fun getAllOnce(): List<QuoteEntity>
+
+    @Insert
+    suspend fun insertAll(quotes: List<QuoteEntity>)
+
+    @Query("DELETE FROM quotes")
+    suspend fun deleteAll()
 }
