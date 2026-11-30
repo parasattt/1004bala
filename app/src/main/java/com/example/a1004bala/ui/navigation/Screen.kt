@@ -2,8 +2,8 @@ package com.example.a1004bala.ui.navigation
 
 sealed class Screen(val route: String) {
     data object Library : Screen("library")
-    data object Search : Screen("search") //TODO screens is not done
-    data object Settings : Screen("settings")//TODO screens is not done
+    data object Search : Screen("search")
+    data object Settings : Screen("settings")
 
 
     data object AddBook : Screen("add_book?volumeId={volumeId}") {
