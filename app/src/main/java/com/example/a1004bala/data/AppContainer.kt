@@ -1,6 +1,8 @@
 package com.example.a1004bala.data
 
 import android.content.Context
+import com.example.a1004bala.data.backup.BackupRepository
+import com.example.a1004bala.data.backup.FakeBackupRepository
 import com.example.a1004bala.data.local.BookWormDatabase
 import com.example.a1004bala.data.preferences.DataStoreUserPreferencesRepository
 import com.example.a1004bala.data.preferences.UserPreferencesRepository
@@ -17,4 +19,6 @@ class AppContainer(context: Context) {
     val bookRepository: BookRepository =
         RoomBookRepository(database.bookDao(), database.quoteDao())
     val booksRemoteRepository: BooksRemoteRepository = NetworkBooksRemoteRepository()
+
+    val backupRepository: BackupRepository = FakeBackupRepository()
 }
