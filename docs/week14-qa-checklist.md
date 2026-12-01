@@ -2,27 +2,31 @@
 
 Run this checklist on a clean app install before the final defense. Record the device/emulator and build used, mark each result, and add a short note for every failure.
 
-**Device / emulator:** TBD  
-**Android version:** TBD  
-**Build / commit:** TBD
+**Device / emulator:** Pixel 6 API 34 emulator
+
+**Android version:** API 34
+
+**Build / commit:** `origin/develop` at `700e012`, with QA branch commit `5338eaa`
 
 | # | Check | Result | Notes |
 | --- | --- | --- | --- |
-| 1 | App builds and opens from a clean install without crashing. | ☐ | |
+| 1 | App builds, installs, and opens without crashing. | PASS | Launched from Android Studio on Pixel 6 API 34. This was not a clean-install check. |
 | 2 | App builds and starts when `GOOGLE_BOOKS_API_KEY` is absent. | ☐ | |
 | 3 | Empty library state is displayed; a book can be added manually and appears on the shelf. | ☐ | |
 | 4 | Google Books search returns results; selecting a result pre-fills the add-book form. | ☐ | |
 | 5 | Saving a selected search result adds it to the shelf and displays its cover when available. | ☐ | |
 | 6 | Book details allow page progress changes; the reading status updates at completion. | ☐ | |
 | 7 | A quote can be added and deleted; deleting a book also removes its quotes. | ☐ | |
-| 8 | Shelf sorting works by recent order, title, and reading progress. | ☐ | |
-| 9 | The selected sort order remains after navigating away and restarting the app. | ☐ | |
+| 8 | Shelf sorting works by recent order, title, and reading progress. | PARTIAL | Title order and the recent-order setting were observed. Distinct progress values are needed to verify progress ordering. |
+| 9 | The selected sort order remains after navigating away and restarting the app. | PARTIAL | Changed the order in Settings and confirmed it on the Library screen. Restart persistence is not checked yet. |
 | 10 | Light and dark themes work and remain selected after restarting the app. | ☐ | |
 | 11 | In airplane mode, search shows a connection error without crashing; unavailable covers use their fallback. | ☐ | |
 | 12 | Rotating the device on each screen does not lose entered data or leave dialogs in a broken state. | ☐ | |
 | 13 | Exporting a backup, deleting a book, and importing the backup restores the book and its quotes. | ☐ | |
 | 14 | Importing an invalid or unsupported backup shows an error instead of crashing. | ☐ | |
-| 15 | Automated unit tests pass with `./gradlew test`. | ☐ | |
+| 15 | Automated unit tests pass with `./gradlew test`. | PASS | Android Studio Gradle task `testDebugUnitTest`: 37 tests passed. |
+| 16 | Finished shelf summary and two-column book grid render. | PASS | Verified on the emulator with four finished books. |
+| 17 | Remote covers and the no-cover fallback render on the shelf. | PASS | Observed downloaded covers and colored fallback covers in the Library screen. |
 
 ## Bug notes
 
