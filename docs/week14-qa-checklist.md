@@ -46,7 +46,7 @@ Record each issue with the screen, steps to reproduce, expected result, actual r
 
 Capture the library, search, add-book form, book details, and settings in both light and dark themes. Store the images in `docs/screenshots/` and link them from the project README.
 
-Two dark-theme screenshots have been captured and saved in `docs/screenshots/`. Mark a cell complete only when that screen and theme have screenshot evidence:
+Three dark-theme screenshots have been captured and saved in `docs/screenshots/`. Mark a cell complete only when that screen and theme have screenshot evidence:
 
 | Screen | Light | Dark |
 | --- | --- | --- |
