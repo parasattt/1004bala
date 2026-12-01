@@ -32,6 +32,7 @@ Run this checklist on a clean app install before the final defense. Record the d
 
 - The Library screen offers Reading, Finished, and Planned tabs and calculates each tab count from the full book list. The recent sort keeps the DAO order, which is `createdAt DESC` (newest first). This confirms the implementation path; it does not replace the pending runtime checks above.
 - The Room quote entity uses a foreign key to its book with `ON DELETE CASCADE`, so deleting a book also deletes its quotes. The delete flow still needs an end-to-end runtime check.
+- The `Book` model requires `totalPages > 0` and keeps `currentPage` between zero and `totalPages`, preventing division by zero and out-of-range progress values. Boundary cases still need runtime verification.
 
 ## Bug notes
 
