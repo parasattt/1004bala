@@ -47,7 +47,7 @@ Captured QA screenshots belong in [`docs/screenshots/`](docs/screenshots/). The 
 | Library | Pending | [library-dark.png](docs/screenshots/library-dark.png) |
 | Search | Pending | [search-dark.png](docs/screenshots/search-dark.png) |
 | Add-book form | `add-book-light.png` | `add-book-dark.png` |
-| Book details | `book-details-light.png` | `book-details-dark.png` |
+| Book details | Pending | [book-details-dark.png](docs/screenshots/book-details-dark.png) |
 | Settings | `settings-light.png` | `settings-dark.png` |
 
 The search image shows the empty search state. Search results and the other screens still need screenshot evidence.

@@ -53,5 +53,5 @@ Two dark-theme screenshots have been captured and saved in `docs/screenshots/`. 
 | Library | ☐ | ☑ (`library-dark.png`) |
 | Search | ☐ | ☑ (`search-dark.png`, empty state) |
 | Add-book form | ☐ | ☐ |
-| Book details | ☐ | ☐ |
+| Book details | ☐ | ☑ (`book-details-dark.png`) |
 | Settings | ☐ | ☐ |
