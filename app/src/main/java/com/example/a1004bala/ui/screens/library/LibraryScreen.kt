@@ -71,7 +71,9 @@ fun LibraryScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val continueBookId = if (uiState.selectedStatus == BookStatus.READING) {
-        uiState.books.firstOrNull()?.id
+        uiState.books.firstOrNull { book ->
+            book.currentPage > 0 && book.currentPage < book.totalPages
+        }?.id
     } else {
         null
     }
