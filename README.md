@@ -1,86 +1,71 @@
 # BookWorm
 
-BookWorm is an Android app for readers. It helps people keep a list of books and see their reading progress.
+BookWorm is an Android reading tracker and personal library. Readers can organize books by status, track reading progress, save quotes, and discover books through Google Books.
 
-This is a group project for CSS 216.
+This project was built by a four-person team for CSS 216.
 
 ## Features
 
-The app will help you:
+- Organize books into **Reading**, **Finished**, and **Planned** shelves.
+- Add books manually or search Google Books and prefill the book form.
+- View book details, update page progress, and save or delete quotes.
+- Display online book covers with a fallback cover when an image is unavailable.
+- Continue-reading card with reading progress and pages remaining.
+- Sort books by recently added, title, or reading progress.
+- View finished books in a grid with a total books-read summary.
+- Choose a light or dark theme.
+- Store books and quotes locally with Room; store theme and sorting preferences with DataStore.
 
-- See books you are reading, books you finished, and books you want to read.
-- See how many pages you have read.
-- Change the status of a book.
-- Add and delete quotes from a book.
-- Add and delete books.
+## Technology
 
-## Tools
-
-- Kotlin
-- Jetpack Compose and Material 3
+- Kotlin, Jetpack Compose, and Material 3
+- MVVM, `ViewModel`, Coroutines, and `StateFlow`
 - Navigation Compose
-- MVVM and StateFlow
-- Android Studio
+- Room with KSP
+- Preferences DataStore
+- Retrofit, OkHttp, and Gson for Google Books API requests
+- Coil 3 for remote book cover images
 
-## How to run
+## Architecture
 
-1. Install Android Studio, Android SDK 37, and JDK 25.
-2. Clone this repository:
+The app separates its screens, screen state, and data operations:
+
+```text
+Compose screens → ViewModels → Repositories → Room / DataStore / Google Books API
+```
+
+`AppContainer` creates the repositories and `AppViewModelProvider` supplies them to the ViewModels. Room stores books and quotes on the device. DataStore stores user preferences such as theme and shelf sorting.
+
+## Screenshots
+
+Screenshots of the main screens in light and dark themes will be added under [`docs/screenshots/`](docs/screenshots/) after the final QA pass.
+
+## Run the app
+
+1. Install Android Studio and Android SDK 37.
+2. Clone the repository:
 
    ```bash
    git clone https://github.com/parasattt/1004bala.git
-   ```
-
-3. To open the development version, run:
-
-   ```bash
    cd 1004bala
    ```
 
-4. Open the `1004bala` folder in Android Studio.
-5. Wait for Gradle sync to finish.
-6. Choose an Android phone or emulator with Android 7.0 (API 24) or newer.
-7. Click **Run**.
+3. Open the project in Android Studio and wait for Gradle sync.
+4. Run it on an Android device or emulator with API 24 or newer.
+
+Google Books works without an API key for normal development use. If you have a key, set `GOOGLE_BOOKS_API_KEY` in `local.properties` or as an environment variable. Do not commit API keys.
+
+To run the unit tests:
+
+```bash
+./gradlew test
+```
 
 ## Team
 
-- **Omirzak Bakdaulet** (Dev 1) - Data and navigation
-- **Dauletbai Parassat** (Dev 2) - Library screen
-- **Muratov Nurbol** (Dev 3) - Book details screen
-- **Kikhmetov Karimkhan** (Dev 4) - Add book screen and app theme
-
-## Course requirements (Week 12)
-
-These are the course requirements. We are still working on the app, so some parts are not ready yet.
-
-The team must choose one app idea and work on the same app in Weeks 12-14.
-
-### 1. Project setup and GitHub
-
-- Make an Android app with Kotlin and Jetpack Compose.
-- Create a GitHub repository and add all team members as collaborators.
-- Share the repository link with the teacher before the project defense.
-- Each student must make at least 10 meaningful commits. The commits must show real work. Empty or unnecessary commits do not count.
-- Add a README with the project name, description, team members, and main features.
-
-### 2. App structure and state
-
-- Use MVVM (Model-View-ViewModel).
-- Keep the screen parts, screen logic, and data in separate parts of the project.
-- Use ViewModel for screen data and logic.
-- Use StateFlow or MutableState for the screen state.
-- Update the screen when the data changes.
-
-### 3. Screens and design
-
-- Make all needed screens work and connect them with Navigation Compose.
-- Use Jetpack Compose for all parts of the screens.
-- Make buttons, text fields, and other controls work.
-- Use reusable Composable functions to avoid repeating code.
-- Use the same style across the app and follow Material Design.
-
-### 4. Navigation
-
-- Use Navigation Compose to move between screens.
-- Let users go back to the last screen.
-- Pass at least one value between screens, such as a book ID.
+| Team member | Role | Contribution |
+| --- | --- | --- |
+| Omirzak Bakdaulet | Dev 1 | Data layer, Room database, backup data support, and app integration |
+| Dauletbai Parassat | Dev 2 | Library screen, shelf covers and sorting, QA, screenshots, and README |
+| Muratov Nurbol | Dev 3 | Google Books search, search-result covers, and unit tests |
+| Kikhmetov Karimkhan | Dev 4 | Add-book flow, settings, theme selection, and backup controls |
