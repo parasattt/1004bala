@@ -38,7 +38,17 @@ Compose screens → ViewModels → Repositories → Room / DataStore / Google Bo
 
 ## Screenshots
 
-Screenshots of the main screens in light and dark themes will be added under [`docs/screenshots/`](docs/screenshots/) after the final QA pass.
+The final QA screenshots belong in [`docs/screenshots/`](docs/screenshots/). Capture each screen in both themes, using these filenames so the evidence is easy to identify:
+
+| Screen | Light theme | Dark theme |
+| --- | --- | --- |
+| Library | `library-light.png` | `library-dark.png` |
+| Search | `search-light.png` | `search-dark.png` |
+| Add-book form | `add-book-light.png` | `add-book-dark.png` |
+| Book details | `book-details-light.png` | `book-details-dark.png` |
+| Settings | `settings-light.png` | `settings-dark.png` |
+
+The images will be added and linked here after they are captured during the final QA pass.
 
 ## Run the app
 
