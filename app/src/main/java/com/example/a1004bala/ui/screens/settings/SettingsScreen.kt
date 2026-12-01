@@ -85,6 +85,11 @@ fun SettingsScreen(
         }
     }
     LaunchedEffect(viewModel) {
+        viewModel.themeSaveFailures.collect {
+            snackbarHostState.showSnackbar("Тақырып сақталмады. Қайта көріңіз.")
+        }
+    }
+    LaunchedEffect(viewModel) {
         viewModel.backupMessages.collect {
             snackbarHostState.showSnackbar(it.toText())
         }

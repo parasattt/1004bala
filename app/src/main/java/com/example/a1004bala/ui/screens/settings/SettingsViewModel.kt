@@ -27,6 +27,9 @@ class SettingsViewModel(
     private val sortSaveFailure = Channel<Unit>(Channel.CONFLATED)
     val sortSaveFailures = sortSaveFailure.receiveAsFlow()
 
+    private val themeSaveFailure = Channel<Unit>(Channel.CONFLATED)
+    val themeSaveFailures = themeSaveFailure.receiveAsFlow()
+
     private val backupMessage = Channel<BackupMessage>(Channel.BUFFERED)
     val backupMessages = backupMessage.receiveAsFlow()
 
@@ -45,7 +48,13 @@ class SettingsViewModel(
     )
 
     fun onThemeSelected(mode: ThemeMode) {
-        viewModelScope.launch { prefs.setThemeMode(mode) }
+        viewModelScope.launch {
+            try {
+                prefs.setThemeMode(mode)
+            } catch (_: IOException) {
+                themeSaveFailure.trySend(Unit)
+            }
+        }
     }
 
     fun onSortSelected(order: SortOrder) {
