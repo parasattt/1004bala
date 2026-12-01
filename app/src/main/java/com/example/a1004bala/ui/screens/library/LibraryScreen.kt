@@ -58,7 +58,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import com.example.a1004bala.data.model.Book
 import com.example.a1004bala.data.model.BookStatus
 import com.example.a1004bala.ui.components.ContinueReadingCard
 @Composable
@@ -71,11 +70,13 @@ fun LibraryScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val continueBookId = if (uiState.selectedStatus == BookStatus.READING) {
-        uiState.books.firstOrNull()?.id
+        uiState.books.firstOrNull { book ->
+            book.currentPage > 0 && book.currentPage < book.totalPages
+        }?.id
     } else {
         null
     }
-    var bookToDelete by remember { mutableStateOf<Book?>(null) }
+    var bookIdToDelete by rememberSaveable { mutableStateOf<Int?>(null) }
     var showSortSheet by rememberSaveable { mutableStateOf(false) }
     val listState = rememberLazyListState()
     val finishedGridState = rememberLazyGridState()
@@ -97,6 +98,12 @@ fun LibraryScreen(
         }
     }
 
+    LaunchedEffect(viewModel) {
+        viewModel.deleteFailures.collect {
+            snackbarHostState.showSnackbar("Кітапты жою мүмкін болмады. Қайта көріңіз.")
+        }
+    }
+
     if (showSortSheet && !uiState.isLoading) {
         SortSheet(
             selected = uiState.sortOrder,
@@ -108,9 +115,9 @@ fun LibraryScreen(
         )
     }
 
-    bookToDelete?.let { book ->
+    uiState.books.firstOrNull { it.id == bookIdToDelete }?.let { book ->
         AlertDialog(
-            onDismissRequest = { bookToDelete = null },
+            onDismissRequest = { bookIdToDelete = null },
             title = { Text("Кітапты жою") },
             text = {
                 Text("«${book.title}» кітабы және оның дәйексөздері жойылады.")
@@ -119,14 +126,14 @@ fun LibraryScreen(
                 TextButton(
                     onClick = {
                         viewModel.deleteBook(book.id)
-                        bookToDelete = null
+                        bookIdToDelete = null
                     }
                 ) {
                     Text("Жою", color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { bookToDelete = null }) {
+                TextButton(onClick = { bookIdToDelete = null }) {
                     Text("Бас тарту")
                 }
             }
@@ -250,7 +257,7 @@ fun LibraryScreen(
                         FinishedBookTile(
                             book = book,
                             onClick = { onBookClick(book.id) },
-                            onLongClick = { bookToDelete = book }
+                            onLongClick = { bookIdToDelete = book.id }
                         )
                     }
                 }
@@ -269,13 +276,13 @@ fun LibraryScreen(
                             ContinueReadingCard(
                                 book = book,
                                 onClick = { onBookClick(book.id) },
-                                onLongClick = { bookToDelete = book }
+                                onLongClick = { bookIdToDelete = book.id }
                             )
                         } else {
                             BookCard(
                                 book = book,
                                 onClick = { onBookClick(book.id) },
-                                onLongClick = { bookToDelete = book }
+                                onLongClick = { bookIdToDelete = book.id }
                             )
                         }
                     }

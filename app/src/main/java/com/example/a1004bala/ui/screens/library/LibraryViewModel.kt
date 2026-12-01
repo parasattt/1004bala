@@ -7,6 +7,7 @@ import com.example.a1004bala.data.preferences.SortOrder
 import com.example.a1004bala.data.preferences.UserPreferencesRepository
 import com.example.a1004bala.data.repository.BookRepository
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -15,6 +16,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.IOException
+import java.text.Collator
+import java.util.Locale
 
 class LibraryViewModel(
     private val repository: BookRepository,
@@ -22,7 +25,9 @@ class LibraryViewModel(
 ) : ViewModel() {
     private val selectedStatus = MutableStateFlow(BookStatus.READING)
     private val sortSaveFailure = Channel<Unit>(Channel.CONFLATED)
+    private val deleteFailure = Channel<Unit>(Channel.CONFLATED)
     val sortSaveFailures = sortSaveFailure.receiveAsFlow()
+    val deleteFailures = deleteFailure.receiveAsFlow()
 
     val uiState: StateFlow<LibraryUiState> = combine(
         repository.getBooks(),
@@ -32,7 +37,14 @@ class LibraryViewModel(
         val visibleBooks = books.filter { it.status == status }
         val sortedBooks = when (sortOrder) {
             SortOrder.RECENT -> visibleBooks
-            SortOrder.TITLE -> visibleBooks.sortedBy { it.title.lowercase() }
+            SortOrder.TITLE -> {
+                val titleCollator = Collator.getInstance(Locale.forLanguageTag("kk-KZ")).apply {
+                    strength = Collator.SECONDARY
+                }
+                visibleBooks.sortedWith { first, second ->
+                    titleCollator.compare(first.title, second.title)
+                }
+            }
             SortOrder.PROGRESS -> visibleBooks.sortedByDescending { it.progress }
         }
 
@@ -67,7 +79,13 @@ class LibraryViewModel(
 
     fun deleteBook(bookId: Int) {
         viewModelScope.launch {
-            repository.deleteBook(bookId)
+            try {
+                repository.deleteBook(bookId)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                deleteFailure.trySend(Unit)
+            }
         }
     }
 }
