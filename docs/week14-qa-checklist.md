@@ -42,3 +42,13 @@ Record each issue with the screen, steps to reproduce, expected result, actual r
 ## Screenshot evidence
 
 Capture the library, search, add-book form, book details, and settings in both light and dark themes. Store the images in `docs/screenshots/` and link them from the project README.
+
+No screenshot files are currently present in `docs/`. Track each required image here and mark it complete only after capturing it from the app:
+
+| Screen | Light | Dark |
+| --- | --- | --- |
+| Library | ☐ | ☐ |
+| Search | ☐ | ☐ |
+| Add-book form | ☐ | ☐ |
+| Book details | ☐ | ☐ |
+| Settings | ☐ | ☐ |
