@@ -28,6 +28,10 @@ Run this checklist on a clean app install before the final defense. Record the d
 | 16 | Finished shelf summary and two-column book grid render. | PASS | Verified on the emulator with four finished books. |
 | 17 | Remote covers and the no-cover fallback render on the shelf. | PASS | Observed downloaded covers and colored fallback covers in the Library screen. |
 
+## Code review notes
+
+- The Library screen offers Reading, Finished, and Planned tabs and calculates each tab count from the full book list. The recent sort keeps the DAO order, which is `createdAt DESC` (newest first). This confirms the implementation path; it does not replace the pending runtime checks above.
+
 ## Bug notes
 
 Record each issue with the screen, steps to reproduce, expected result, actual result, and severity. Link the corresponding GitHub issue here when one is created.
