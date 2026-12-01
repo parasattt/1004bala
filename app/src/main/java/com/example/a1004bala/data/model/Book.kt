@@ -12,7 +12,7 @@ data class Book(
 ){
     init {
         require(totalPages > 0) { "totalPages must be > 0" }
-        require(currentPage in 0..totalPages) { "currentPage must be >= 0" }
+        require(currentPage in 0..totalPages) { "currentPage must be between 0 and totalPages" }
     }
     val progress: Float
         get() = currentPage.toFloat()/totalPages
