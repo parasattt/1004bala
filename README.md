@@ -79,3 +79,9 @@ To run the unit tests:
 | Dauletbai Parassat | Dev 2 | Library screen, shelf covers and sorting, QA, screenshots, and README |
 | Muratov Nurbol | Dev 3 | Google Books search, search-result covers, and unit tests |
 | Kikhmetov Karimkhan | Dev 4 | Add-book flow, settings, theme selection, and backup controls |
+
+### Dev 2 contribution — Dauletbai Parassat
+
+- **Week 12:** Built the Library screen behavior for filtering books by status, deleting a book with confirmation, and showing an empty-category state.
+- **Week 13:** Added the reusable shelf status tabs and book covers, including remote cover loading with a title-and-author fallback when no image is available.
+- **Week 14:** Improved the Continue Reading selection, handled sorting and deletion errors, added Kazakh-aware title ordering, and prepared the QA checklist and project documentation. Final manual QA and screenshots are still pending.
