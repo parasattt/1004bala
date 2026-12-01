@@ -99,6 +99,12 @@ fun LibraryScreen(
         }
     }
 
+    LaunchedEffect(viewModel) {
+        viewModel.deleteFailures.collect {
+            snackbarHostState.showSnackbar("Кітапты жою мүмкін болмады. Қайта көріңіз.")
+        }
+    }
+
     if (showSortSheet && !uiState.isLoading) {
         SortSheet(
             selected = uiState.sortOrder,
