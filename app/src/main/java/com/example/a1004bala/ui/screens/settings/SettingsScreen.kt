@@ -1,5 +1,6 @@
 package com.example.a1004bala.ui.screens.settings
 
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -42,6 +43,7 @@ import com.example.a1004bala.data.preferences.ThemeMode
 import com.example.a1004bala.ui.AppViewModelProvider
 import com.example.a1004bala.ui.components.BookWormTopBar
 import com.example.a1004bala.ui.components.DataSection
+import com.example.a1004bala.ui.components.ImportConfirmDialog
 import com.example.a1004bala.ui.components.SettingsRow
 import com.example.a1004bala.ui.components.SortSheet
 import com.example.a1004bala.ui.components.ThemeSelector
@@ -60,10 +62,21 @@ fun SettingsScreen(
     ) { uri ->
         if (uri != null) viewModel.onExportTo(uri)
     }
+    var pendingImport by rememberSaveable { mutableStateOf<Uri?>(null) }
     val importLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
     ) { uri ->
-        if (uri != null) viewModel.onImportFrom(uri)
+        pendingImport = uri
+    }
+
+    pendingImport?.let { uri ->
+        ImportConfirmDialog(
+            onConfirm = {
+                pendingImport = null
+                viewModel.onImportFrom(uri)
+            },
+            onDismiss = { pendingImport = null }
+        )
     }
 
     LaunchedEffect(viewModel) {
