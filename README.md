@@ -15,6 +15,7 @@ This project was built by a four-person team for CSS 216.
 - View finished books in a grid with a total books-read summary.
 - Choose a light or dark theme.
 - Store books and quotes locally with Room; store theme and sorting preferences with DataStore.
+- Export and import book and quote data as JSON through the backup repository; Settings screen controls are still in progress.
 
 ## Technology
 
@@ -23,6 +24,7 @@ This project was built by a four-person team for CSS 216.
 - Navigation Compose
 - Room with KSP
 - Preferences DataStore
+- Room backed JSON backup repository
 - Retrofit, OkHttp, and Gson for Google Books API requests
 - Coil 3 for remote book cover images
 
