@@ -40,17 +40,17 @@ Compose screens → ViewModels → Repositories → Room / DataStore / Google Bo
 
 ## Screenshots
 
-The final QA screenshots belong in [`docs/screenshots/`](docs/screenshots/). Capture each screen in both themes, using these filenames so the evidence is easy to identify:
+Captured QA screenshots belong in [`docs/screenshots/`](docs/screenshots/). The two available images are linked below; the remaining screenshots still need to be captured from the app.
 
 | Screen | Light theme | Dark theme |
 | --- | --- | --- |
-| Library | `library-light.png` | `library-dark.png` |
-| Search | `search-light.png` | `search-dark.png` |
+| Library | Pending | [library-dark.png](docs/screenshots/library-dark.png) |
+| Search | Pending | [search-dark.png](docs/screenshots/search-dark.png) |
 | Add-book form | `add-book-light.png` | `add-book-dark.png` |
 | Book details | `book-details-light.png` | `book-details-dark.png` |
 | Settings | `settings-light.png` | `settings-dark.png` |
 
-The images will be added and linked here after they are captured during the final QA pass.
+The search image shows the empty search state. Search results and the other screens still need screenshot evidence.
 
 ## Run the app
 
