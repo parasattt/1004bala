@@ -40,17 +40,17 @@ Compose screens → ViewModels → Repositories → Room / DataStore / Google Bo
 
 ## Screenshots
 
-Captured QA screenshots belong in [`docs/screenshots/`](docs/screenshots/). Three dark-theme screenshots are currently available; capture the remaining screen and theme combinations from the app before the final QA handoff.
+The screenshots below were captured on a Pixel 6 emulator running Android 14. See the [Week 14 QA checklist](docs/week14-qa-checklist.md) for the verification results.
 
 | Screen | Light theme | Dark theme |
 | --- | --- | --- |
-| Library | Pending | [library-dark.png](docs/screenshots/library-dark.png) |
-| Search | Pending | [search-dark.png](docs/screenshots/search-dark.png) |
-| Add-book form | Pending | Pending |
-| Book details | Pending | [book-details-dark.png](docs/screenshots/book-details-dark.png) |
-| Settings | Pending | Pending |
+| Library | [Light](docs/screenshots/library-light.png) | [Dark](docs/screenshots/library-dark.png) |
+| Google Books results | [Light](docs/screenshots/search-light.png) | [Dark](docs/screenshots/search-results-dark.png) |
+| Add book from Google Books | [Light](docs/screenshots/add-book-light.png) | [Dark](docs/screenshots/add-book-dark.png) |
+| Book details | [Light](docs/screenshots/book-details-light.png) | [Dark](docs/screenshots/book-details-dark.png) |
+| Settings | [Light](docs/screenshots/settings-light.png) | [Dark](docs/screenshots/settings-dark.png) |
 
-The search image shows the empty search state. Search results, light-theme screens, the add-book form, and Settings still need screenshot evidence.
+The [empty search screen](docs/screenshots/search-dark.png) is also available.
 
 ## Run the app
 
@@ -65,7 +65,7 @@ The search image shows the empty search state. Search results, light-theme scree
 3. Open the project in Android Studio and wait for Gradle sync.
 4. Run it on an Android device or emulator with API 24 or newer.
 
-Google Books works without an API key for normal development use. If you have a key, set `GOOGLE_BOOKS_API_KEY` in `local.properties` or as an environment variable. Do not commit API keys.
+The app builds and starts without a Google Books API key. Anonymous searches may hit the Google Books request limit. Set `GOOGLE_BOOKS_API_KEY` in `local.properties` or as an environment variable to use your own quota. Keep the key out of Git.
 
 To run the unit tests:
 
@@ -86,4 +86,4 @@ To run the unit tests:
 
 - **Week 12:** Built the Library screen behavior for filtering books by status, deleting a book with confirmation, and showing an empty-category state.
 - **Week 13:** Added the reusable shelf status tabs and book covers, including remote cover loading with a title-and-author fallback when no image is available.
-- **Week 14:** Improved the Continue Reading selection, handled sorting and deletion errors, added Kazakh-aware title ordering, and prepared the QA checklist and project documentation. Final manual QA and screenshots are still pending.
+- **Week 14:** Fixed the Continue Reading selection and the delete confirmation during rotation, improved shelf sorting, and documented the QA results and screenshots.
