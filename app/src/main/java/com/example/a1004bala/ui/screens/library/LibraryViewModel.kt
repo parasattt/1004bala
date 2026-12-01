@@ -16,6 +16,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.IOException
+import java.text.Collator
+import java.util.Locale
 
 class LibraryViewModel(
     private val repository: BookRepository,
@@ -35,7 +37,14 @@ class LibraryViewModel(
         val visibleBooks = books.filter { it.status == status }
         val sortedBooks = when (sortOrder) {
             SortOrder.RECENT -> visibleBooks
-            SortOrder.TITLE -> visibleBooks.sortedBy { it.title.lowercase() }
+            SortOrder.TITLE -> {
+                val titleCollator = Collator.getInstance(Locale.forLanguageTag("kk-KZ")).apply {
+                    strength = Collator.SECONDARY
+                }
+                visibleBooks.sortedWith { first, second ->
+                    titleCollator.compare(first.title, second.title)
+                }
+            }
             SortOrder.PROGRESS -> visibleBooks.sortedByDescending { it.progress }
         }
 

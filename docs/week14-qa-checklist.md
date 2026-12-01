@@ -33,6 +33,7 @@ Run this checklist on a clean app install before the final defense. Record the d
 Record each issue with the screen, steps to reproduce, expected result, actual result, and severity. Link the corresponding GitHub issue here when one is created.
 
 - **Library - Continue reading:** A book with `0%` progress was shown in the Continue Reading card. The card now selects a book that has started and is not finished. Runtime recheck is still pending.
+- **Library - title sorting:** Sorting now uses Kazakh locale collation; runtime verification with mixed Kazakh and Cyrillic titles is pending.
 
 ## Screenshot evidence
 
