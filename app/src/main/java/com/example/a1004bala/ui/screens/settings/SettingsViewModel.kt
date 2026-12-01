@@ -2,6 +2,7 @@ package com.example.a1004bala.ui.screens.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.a1004bala.data.backup.BackupRepository
 import com.example.a1004bala.data.preferences.SortOrder
 import com.example.a1004bala.data.preferences.ThemeMode
 import com.example.a1004bala.data.preferences.UserPreferencesRepository
@@ -15,7 +16,8 @@ import kotlinx.coroutines.launch
 import java.io.IOException
 
 class SettingsViewModel(
-    private val prefs: UserPreferencesRepository
+    private val prefs: UserPreferencesRepository,
+    private val backup: BackupRepository
 ) : ViewModel() {
 
     private val sortSaveFailure = Channel<Unit>(Channel.CONFLATED)
