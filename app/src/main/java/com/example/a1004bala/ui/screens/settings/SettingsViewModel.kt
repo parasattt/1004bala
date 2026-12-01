@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.a1004bala.data.backup.BackupRepository
+import com.example.a1004bala.data.backup.InvalidBackupException
 import com.example.a1004bala.data.preferences.SortOrder
 import com.example.a1004bala.data.preferences.ThemeMode
 import com.example.a1004bala.data.preferences.UserPreferencesRepository
@@ -76,6 +77,20 @@ class SettingsViewModel(
             throw e
         } catch (_: Exception) {
             BackupMessage.ExportFailed
+        }
+    }
+
+    fun onImportFrom(uri: Uri) = runBackup {
+        try {
+            BackupMessage.Imported(backup.importFrom(uri).bookCount)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: InvalidBackupException) {
+            BackupMessage.InvalidFile
+        } catch (_: IOException) {
+            BackupMessage.ImportFailed
+        } catch (_: Exception) {
+            BackupMessage.InvalidFile
         }
     }
 }
