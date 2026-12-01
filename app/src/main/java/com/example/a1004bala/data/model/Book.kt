@@ -18,7 +18,7 @@ data class Book(
         get() = currentPage.toFloat()/totalPages
 
     val progressPercent: Int
-        get() = (progress * 100).toInt()
+        get() = (currentPage.toLong() * 100 / totalPages).toInt()
 
     val pagesLeft: Int
         get() = totalPages - currentPage
