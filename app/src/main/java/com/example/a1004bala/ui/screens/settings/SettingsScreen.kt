@@ -280,3 +280,18 @@ private fun SettingsDarkPreview() {
         )
     }
 }
+
+@Preview(name = "Settings · backup in progress", showBackground = true, heightDp = 760)
+@Composable
+private fun SettingsBackupBusyPreview() {
+    BookWormTheme(darkTheme = false) {
+        SettingsContent(
+            state = SettingsUiState(isBackupBusy = true),
+            onBack = {},
+            onThemeSelected = {},
+            onSortSelected = {},
+            onExportClick = {},
+            onImportClick = {}
+        )
+    }
+}
