@@ -6,7 +6,7 @@ Run this checklist on a clean app install before the final defense. Record the d
 
 **Android version:** API 34
 
-**Build / commit:** `origin/develop` at `700e012`, with QA branch commit `5338eaa`
+**Runtime observations:** `origin/develop` at `700e012` on Pixel 6 API 34. The later `feature/qa-readme` code changes have not been rechecked on the emulator.
 
 | # | Check | Result | Notes |
 | --- | --- | --- | --- |
