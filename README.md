@@ -33,10 +33,10 @@ This project was built by a four-person team for CSS 216.
 The app separates its screens, screen state, and data operations:
 
 ```text
-Compose screens → ViewModels → Repositories → Room / DataStore / Google Books API
+Compose screens → ViewModels → Repositories → Room / DataStore / Google Books API / JSON backup
 ```
 
-`AppContainer` creates the repositories and `AppViewModelProvider` supplies them to the ViewModels. Room stores books and quotes on the device. DataStore stores user preferences such as theme and shelf sorting.
+`AppContainer` creates the repositories and `AppViewModelProvider` supplies them to the ViewModels. Room stores books and quotes on the device. DataStore stores user preferences such as theme and shelf sorting. The backup repository reads and writes book and quote data as JSON through Android's `ContentResolver`.
 
 ## Screenshots
 
