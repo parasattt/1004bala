@@ -365,7 +365,7 @@ class BookDetailsViewModelTest {
     private enum class Operation { PAGES, ADD, DELETE, STATUS }
 
     private class ControlledRepository(
-        private val delegate: BookRepository = InMemoryBookRepository()
+        private val delegate: BookRepository = DetailsTestBookRepository()
     ) : BookRepository by delegate {
         val calls = mutableMapOf<Operation, Int>()
         var failOperation: Operation? = null
