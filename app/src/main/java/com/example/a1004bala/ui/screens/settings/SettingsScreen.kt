@@ -1,5 +1,8 @@
 package com.example.a1004bala.ui.screens.settings
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,7 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -40,6 +42,8 @@ import com.example.a1004bala.data.preferences.SortOrder
 import com.example.a1004bala.data.preferences.ThemeMode
 import com.example.a1004bala.ui.AppViewModelProvider
 import com.example.a1004bala.ui.components.BookWormTopBar
+import com.example.a1004bala.ui.components.DataSection
+import com.example.a1004bala.ui.components.ImportConfirmDialog
 import com.example.a1004bala.ui.components.SettingsRow
 import com.example.a1004bala.ui.components.SortSheet
 import com.example.a1004bala.ui.components.ThemeSelector
@@ -52,9 +56,42 @@ fun SettingsScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) viewModel.onExportTo(uri)
+    }
+    var pendingImport by rememberSaveable { mutableStateOf<Uri?>(null) }
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        pendingImport = uri
+    }
+
+    pendingImport?.let { uri ->
+        ImportConfirmDialog(
+            onConfirm = {
+                pendingImport = null
+                viewModel.onImportFrom(uri)
+            },
+            onDismiss = { pendingImport = null }
+        )
+    }
+
     LaunchedEffect(viewModel) {
         viewModel.sortSaveFailures.collect {
             snackbarHostState.showSnackbar("Сұрыптау реті сақталмады. Қайта көріңіз.")
+        }
+    }
+    LaunchedEffect(viewModel) {
+        viewModel.themeSaveFailures.collect {
+            snackbarHostState.showSnackbar("Тақырып сақталмады. Қайта көріңіз.")
+        }
+    }
+    LaunchedEffect(viewModel) {
+        viewModel.backupMessages.collect {
+            snackbarHostState.showSnackbar(it.toText())
         }
     }
 
@@ -63,9 +100,13 @@ fun SettingsScreen(
         onBack = onBack,
         onThemeSelected = viewModel::onThemeSelected,
         onSortSelected = viewModel::onSortSelected,
+        onExportClick = { exportLauncher.launch("bookworm-backup.json") },
+        onImportClick = { importLauncher.launch(IMPORT_MIME_TYPES) },
         snackbarHostState = snackbarHostState
     )
 }
+
+private val IMPORT_MIME_TYPES = arrayOf("application/json", "text/plain", "application/octet-stream")
 
 @Composable
 private fun SettingsContent(
@@ -73,6 +114,8 @@ private fun SettingsContent(
     onBack: () -> Unit,
     onThemeSelected: (ThemeMode) -> Unit,
     onSortSelected: (SortOrder) -> Unit,
+    onExportClick: () -> Unit,
+    onImportClick: () -> Unit,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
 ) {
     val colors = MaterialTheme.colorScheme
@@ -133,14 +176,6 @@ private fun SettingsContent(
                 )
                 RowDivider()
                 SettingsRow(
-                    icon = Icons.Filled.Lock,
-                    iconContainer = colors.tertiaryContainer,
-                    iconTint = colors.tertiary,
-                    title = "Деректер",
-                    subtitle = "Кітаптар мен дәйексөздер осы құрылғыда"
-                )
-                RowDivider()
-                SettingsRow(
                     icon = Icons.Filled.Info,
                     iconContainer = colors.secondaryContainer,
                     iconTint = colors.onSecondaryContainer,
@@ -149,6 +184,14 @@ private fun SettingsContent(
                     value = "2.0"
                 )
             }
+
+            SectionLabel("ДЕРЕКТЕР")
+            DataSection(
+                isBusy = state.isBackupBusy,
+                onExport = onExportClick,
+                onImport = onImportClick
+            )
+            SavedNote("Кітаптар мен дәйексөздер осы құрылғыда сақталады. Көшірмені өзіңіз таңдаған жерге файл ретінде сақтап, кейін қалпына келтіре аласыз.")
         }
     }
 }
@@ -208,7 +251,9 @@ private fun SettingsLightPreview() {
             state = SettingsUiState(),
             onBack = {},
             onThemeSelected = {},
-            onSortSelected = {}
+            onSortSelected = {},
+            onExportClick = {},
+            onImportClick = {}
         )
     }
 }
@@ -229,7 +274,24 @@ private fun SettingsDarkPreview() {
             ),
             onBack = {},
             onThemeSelected = {},
-            onSortSelected = {}
+            onSortSelected = {},
+            onExportClick = {},
+            onImportClick = {}
+        )
+    }
+}
+
+@Preview(name = "Settings · backup in progress", showBackground = true, heightDp = 760)
+@Composable
+private fun SettingsBackupBusyPreview() {
+    BookWormTheme(darkTheme = false) {
+        SettingsContent(
+            state = SettingsUiState(isBackupBusy = true),
+            onBack = {},
+            onThemeSelected = {},
+            onSortSelected = {},
+            onExportClick = {},
+            onImportClick = {}
         )
     }
 }

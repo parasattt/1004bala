@@ -37,7 +37,10 @@ object AppViewModelProvider {
             SearchViewModel(bookWormApp().container.booksRemoteRepository)
         }
         initializer {
-            SettingsViewModel(bookWormApp().container.userPreferences)
+            SettingsViewModel(
+                prefs = bookWormApp().container.userPreferences,
+                backup = bookWormApp().container.backupRepository
+            )
         }
         initializer {
             MainViewModel(bookWormApp().container.userPreferences)
