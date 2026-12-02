@@ -71,6 +71,7 @@ import com.example.a1004bala.data.model.Book
 import com.example.a1004bala.data.model.BookStatus
 import com.example.a1004bala.data.model.Quote
 import com.example.a1004bala.ui.AppViewModelProvider
+import com.example.a1004bala.ui.components.BookCover
 import com.example.a1004bala.ui.components.BookWormTopBar
 import com.example.a1004bala.ui.components.LibraryNavButton
 import com.example.a1004bala.ui.components.ReadingProgressBar
@@ -709,50 +710,19 @@ private fun BookDetailsHeader(book: Book) {
 
 @Composable
 private fun DetailsBookCover(book: Book) {
-    val coverColor = Color(book.coverColor)
     Surface(
         modifier = Modifier.size(width = 124.dp, height = 186.dp),
-        shape = RoundedCornerShape(topStart = 5.dp, bottomStart = 5.dp, topEnd = 10.dp, bottomEnd = 10.dp),
-        color = coverColor,
+        shape = RoundedCornerShape(topStart = 5.dp, bottomStart = 5.dp, topEnd = 12.dp, bottomEnd = 12.dp),
+        color = Color(book.coverColor),
         shadowElevation = 12.dp
     ) {
-        Box(
-            Modifier.background(
-                Brush.linearGradient(listOf(lerp(coverColor, Color.White, 0.12f), coverColor, lerp(coverColor, Color.Black, 0.35f)))
-            )
-        ) {
-            Box(
-                Modifier.fillMaxSize().background(
-                    Brush.horizontalGradient(
-                        0f to Color.Black.copy(alpha = 0.25f),
-                        0.06f to Color.White.copy(alpha = 0.10f),
-                        0.09f to Color.Transparent
-                    )
-                )
-            )
-            Column(
-                modifier = Modifier.fillMaxSize().padding(start = 20.dp, end = 12.dp, top = 24.dp, bottom = 18.dp),
-                verticalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    text = book.title,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = Color.White,
-                    maxLines = 4,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = book.author,
-                    style = MaterialTheme.typography.labelSmall,
-                    fontSize = 9.sp,
-                    letterSpacing = 0.5.sp,
-                    color = Color.White.copy(alpha = 0.85f),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
+        BookCover(
+            title = book.title,
+            author = book.author,
+            coverColor = book.coverColor,
+            coverUrl = book.coverUrl,
+            modifier = Modifier.fillMaxSize()
+        )
     }
 }
 

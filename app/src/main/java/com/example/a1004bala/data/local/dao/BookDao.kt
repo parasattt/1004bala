@@ -28,4 +28,13 @@ interface BookDao {
 
     @Query("DELETE FROM books WHERE id = :id")
     suspend fun deleteById(id: Int)
+
+    @Query("SELECT * FROM books ORDER BY id")
+    suspend fun getAllOnce(): List<BookEntity>
+
+    @Insert
+    suspend fun insertAll(books: List<BookEntity>)
+
+    @Query("DELETE FROM books")
+    suspend fun deleteAll()
 }

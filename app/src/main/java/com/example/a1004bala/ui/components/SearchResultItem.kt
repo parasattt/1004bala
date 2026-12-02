@@ -13,6 +13,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.a1004bala.data.model.Book
 import com.example.a1004bala.data.model.SearchBook
 
 @Composable
@@ -20,18 +21,14 @@ fun SearchResultItem(
     book: SearchBook,
     onAdd: () -> Unit,
     modifier: Modifier = Modifier,
-    // Dev 2 supplies BookCover; keeping a slot avoids changing their files.
     cover: @Composable () -> Unit = {
-        Surface(
+        BookCover(
+            title = book.title,
+            author = book.author,
+            coverColor = Book.coverColorFor(book.id.hashCode()),
+            coverUrl = book.coverUrl,
             modifier = Modifier.size(52.dp, 78.dp),
-            shape = RoundedCornerShape(5.dp, 10.dp, 10.dp, 5.dp),
-            color = MaterialTheme.colorScheme.primaryContainer
-        ) {
-            Box(Modifier.padding(6.dp), contentAlignment = Alignment.Center) {
-                Text(book.title, style = MaterialTheme.typography.labelSmall,
-                    maxLines = 4, overflow = TextOverflow.Ellipsis)
-            }
-        }
+        )
     }
 ) {
     Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), shadowElevation = 1.dp) {
