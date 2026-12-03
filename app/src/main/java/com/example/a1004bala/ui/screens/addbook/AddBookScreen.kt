@@ -61,6 +61,7 @@ import com.example.a1004bala.data.model.Book
 import com.example.a1004bala.data.model.BookStatus
 import com.example.a1004bala.ui.AppViewModelProvider
 import com.example.a1004bala.ui.components.AppTextField
+import com.example.a1004bala.ui.components.BookCover
 import com.example.a1004bala.ui.components.BookWormTopBar
 import com.example.a1004bala.ui.components.LibraryNavButton
 import com.example.a1004bala.ui.components.StatusSelector
@@ -179,7 +180,8 @@ private fun AddBookContent(
                 title = state.title,
                 author = state.author,
                 pages = state.totalPages,
-                status = state.status
+                status = state.status,
+                coverUrl = state.coverUrl
             )
 
             if (state.fromGoogleBooks) {
@@ -341,6 +343,7 @@ private fun BookPreviewCard(
     author: String,
     pages: String,
     status: BookStatus,
+    coverUrl: String?,
     modifier: Modifier = Modifier
 ) {
     val colors = MaterialTheme.colorScheme
@@ -355,7 +358,7 @@ private fun BookPreviewCard(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        PreviewCover(title = title)
+        PreviewCover(title = title, author = author, coverUrl = coverUrl)
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -405,10 +408,10 @@ private fun BookPreviewCard(
 
 
 @Composable
-private fun PreviewCover(title: String) {
+private fun PreviewCover(title: String, author: String, coverUrl: String?) {
     val outline = MaterialTheme.colorScheme.outline
 
-    if (title.isBlank()) {
+    if (title.isBlank() && coverUrl.isNullOrBlank()) {
         Box(
             modifier = Modifier
                 .size(width = 62.dp, height = 93.dp)
@@ -437,24 +440,13 @@ private fun PreviewCover(title: String) {
             )
         }
     } else {
-        Box(
-            modifier = Modifier
-                .size(width = 62.dp, height = 93.dp)
-                .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 10.dp, bottomEnd = 10.dp, bottomStart = 5.dp))
-                .background(Color(Book.CoverColors[5]))
-                .padding(start = 10.dp, top = 10.dp, end = 6.dp, bottom = 8.dp)
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontSize = 10.5.sp,
-                    lineHeight = 11.sp
-                ),
-                color = Color.White,
-                maxLines = 5,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
+        BookCover(
+            title = title,
+            author = author,
+            coverColor = Book.CoverColors[5],
+            coverUrl = coverUrl,
+            modifier = Modifier.size(width = 62.dp, height = 93.dp)
+        )
     }
 }
 
